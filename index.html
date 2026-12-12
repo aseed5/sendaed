@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b63"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="الصنديد"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css">
+<title>الصنديد | إدارة المسح الميداني</title>
+</head>
+<body>
+<header><div class="brand"><div class="mark">ص</div><div><b>مجموعة الصنديد</b><small>نظام إدارة المسح الميداني</small></div></div><span class="version">V2.0</span></header>
+<main>
+<section class="hero"><small>المشروع النشط</small><h1>مستشفى المناذرة العام</h1><p>نظام حصر الأقسام والغرف والمساحات والتوثيق الميداني.</p></section>
+<section class="stats"><div><strong id="sectionsCount">0</strong><span>الأقسام</span></div><div><strong id="recordsCount">0</strong><span>السجلات</span></div><div><strong id="areaCount">0</strong><span>م² محصورة</span></div></section>
+<nav class="tabs"><button class="tab active" data-view="formView">إضافة سجل</button><button class="tab" data-view="listView">السجلات</button><button class="tab" data-view="reportView">التقارير</button></nav>
+<section id="formView" class="panel">
+<h2 id="formTitle">إضافة منطقة أو غرفة</h2>
+<form id="surveyForm">
+<input type="hidden" id="editId">
+<label>الطابق<select id="floor"><option>الأرضي</option><option>الأول</option><option>خارجي</option></select></label>
+<label>اسم القسم الرئيسي<input id="department" required placeholder="مثلاً: الطوارئ"></label>
+<div class="two"><label>نوع الموقع<select id="kind"><option>قسم طبي</option><option>ردهة</option><option>غرفة مريض</option><option>غرفة عمليات</option><option>عناية مركزة</option><option>حمام</option><option>ممر</option><option>مكتب إداري</option><option>ساحة خارجية</option><option>مرفق خدمي</option><option>مخزن</option></select></label><label>اسم الغرفة / الموقع<input id="room" placeholder="مثلاً: غرفة 1"></label></div>
+<div class="two"><label>رمز الموقع<input id="code" placeholder="مثلاً G-ER-R01"></label><label>نوع الأرضية<select id="floorType"><option>غير محدد</option><option>سيراميك</option><option>مرمر</option><option>فينيل</option><option>إيبوكسي</option><option>خرسانة</option><option>أخرى</option></select></label></div>
+<h3>قياس المساحة</h3><div class="two"><label>الطول (متر)<input id="length" type="number" min="0" step="0.01" placeholder="مثلاً 8"></label><label>العرض (متر)<input id="width" type="number" min="0" step="0.01" placeholder="مثلاً 5"></label></div>
+<div class="calculated">المساحة المحسوبة: <b id="areaPreview">غير محددة</b></div>
+<div class="two"><label>عدد الغرف / الوحدات<input id="units" type="number" min="0" value="0"></label><label>عدد الحمامات<input id="bathrooms" type="number" min="0" value="0"></label></div>
+<div class="two"><label>عدد الأسرة<input id="beds" type="number" min="0" value="0"></label><label>ساعات التشغيل<select id="hours"><option>حسب القسم</option><option>24 ساعة</option><option>دوام صباحي</option><option>دوام محدد</option></select></label></div>
+<div class="two"><label>كثافة الاستخدام<select id="traffic"><option>غير محددة</option><option>مرتفعة</option><option>متوسطة</option><option>منخفضة</option></select></label><label>حالة النظافة<select id="cleanliness"><option>لم يتم التقييم</option><option>جيدة</option><option>متوسطة</option><option>ضعيفة</option></select></label></div>
+<label>صور الموقع<input id="photos" type="file" accept="image/*" capture="environment" multiple></label><div id="photoPreview" class="photo-preview"></div>
+<label>الملاحظات<textarea id="notes" rows="3" placeholder="الحالة الحالية، الاحتياجات، الملاحظات..."></textarea></label>
+<button class="primary" type="submit">حفظ السجل</button><button class="secondary hidden" type="button" id="cancelEdit">إلغاء التعديل</button>
+</form><p class="hint">لا تصور المرضى أو الشاشات أو الوثائق التي تحتوي على بيانات شخصية. احصل على موافقة المستشفى قبل التصوير.</p>
+</section>
+<section id="listView" class="panel hidden"><h2>قاعدة بيانات المسح</h2><input id="search" placeholder="ابحث باسم القسم أو الغرفة أو الرمز"><div class="two"><select id="floorFilter"><option value="">كل الطوابق</option><option>الأرضي</option><option>الأول</option><option>خارجي</option></select><select id="kindFilter"><option value="">كل الأنواع</option><option>قسم طبي</option><option>ردهة</option><option>غرفة مريض</option><option>غرفة عمليات</option><option>عناية مركزة</option><option>حمام</option><option>ممر</option><option>مكتب إداري</option><option>ساحة خارجية</option><option>مرفق خدمي</option><option>مخزن</option></select></div><div id="recordList"></div></section>
+<section id="reportView" class="panel hidden"><h2>التقارير والنسخ الاحتياطي</h2><div class="report-summary" id="reportSummary"></div><button class="primary" id="csvExport">تصدير Excel (CSV)</button><button class="secondary" id="jsonExport">إنشاء نسخة احتياطية كاملة</button><label class="file-button">استعادة نسخة احتياطية<input id="restore" type="file" accept=".json,application/json"></label><button class="secondary" id="printReport">طباعة تقرير PDF</button><p class="hint">اختر «طباعة تقرير PDF» ثم «حفظ بصيغة PDF» من نافذة الطباعة. الصور قد تزيد حجم النسخة الاحتياطية. احفظها في مكان آمن.</p></section>
+</main><footer>AL-SENDEED · Field Manager · V2.0</footer>
+<script src="app.js"></script>
+</body></html>
